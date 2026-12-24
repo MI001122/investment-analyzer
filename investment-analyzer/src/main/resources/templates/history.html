@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>財務分析システム - 分析履歴</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link th:href="@{/style.css}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">財務分析システム</a>
+        <div>
+            <a class="btn btn-outline-light btn-sm me-2" th:href="@{/}">新規分析入力</a>
+            <a class="btn btn-light text-primary btn-sm" th:href="@{/history}">分析履歴一覧</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="card p-4 shadow-sm">
+        <h4 class="mb-3 fw-bold">分析履歴一覧</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>証券コード</th>
+                        <th>企業名</th>
+                        <th>決算年度</th>
+                        <th>ROE</th>
+                        <th>自己資本比率</th>
+                        <th>売上高成長率</th>
+                        <th>総資産回転率</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${historyList}">
+                        <td th:text="${item.company.tickerCode}"></td>
+                        <td th:text="${item.company.companyName}"></td>
+                        <td th:text="${item.fiscalYear}"></td>
+                        <td th:text="${item.roe} + ' %'"></td>
+                        <td th:text="${item.equityRatio} + ' %'"></td>
+                        <td th:text="${item.salesGrowthRate} + ' %'"></td>
+                        <td th:text="${item.assetTurnover} + ' 回'"></td>
+                        <td>
+                            <a th:href="@{/result/{id}(id=${item.id})}" class="btn btn-outline-primary btn-sm me-1">詳細</a>
+                            <form th:action="@{/history/delete/{id}(id=${item.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">削除</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>財務分析システム - データ入力</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link th:href="@{/style.css}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">財務分析システム</a>
+        <div>
+            <a class="btn btn-outline-light btn-sm me-2" th:href="@{/}">新規分析入力</a>
+            <a class="btn btn-light text-primary btn-sm" th:href="@{/history}">分析履歴一覧</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="card p-4 shadow-sm">
+        <h4 class="mb-4 fw-bold">企業情報・財務データ入力</h4>
+        <form th:action="@{/analyze}" method="post">
+            <h5 class="fw-bold section-title mb-3">1. 企業マスタ情報</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label">証券コード <span class="text-danger">*</span></label>
+                    <input type="text" name="tickerCode" class="form-control" required>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">企業名 <span class="text-danger">*</span></label>
+                    <input type="text" name="companyName" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">業種（任意）</label>
+                    <input type="text" name="sector" class="form-control">
+                </div>
+            </div>
+
+            <h5 class="fw-bold section-title mb-3">2. 財務諸表データ（単位：百万円）</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">決算年度 <span class="text-danger">*</span></label>
+                    <input type="text" name="fiscalYear" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">総資産 <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="totalAssets" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">非支配株主持分（任意・空欄可）</label>
+                    <input type="number" step="any" name="nonControllingInterests" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">純資産合計 <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="totalNetAssets" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">前期売上高 <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="prevSales" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">当期売上高 <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="currSales" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">当期純利益 <span class="text-danger">*</span></label>
+                    <input type="number" step="any" name="netIncome" class="form-control" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4 px-4">分析を実行して保存</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>財務分析システム - 分析結果</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link th:href="@{/style.css}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">財務分析システム</a>
+        <div>
+            <a class="btn btn-outline-light btn-sm me-2" th:href="@{/}">新規分析入力</a>
+            <a class="btn btn-light text-primary btn-sm" th:href="@{/history}">分析履歴一覧</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <div>
+                <span class="badge bg-secondary me-2" th:text="${analysis.company.tickerCode}"></span>
+                <span class="text-muted small" th:text="${analysis.company.sector}"></span>
+                <h3 class="mt-1 mb-0 fw-bold" th:text="${analysis.company.companyName} + '（' + ${analysis.fiscalYear} + '）'"></h3>
+            </div>
+            <a th:href="@{/history}" class="btn btn-outline-secondary btn-sm">履歴一覧へ</a>
+        </div>
+
+        <div class="row g-4">
+            <!-- 収益性：ROE -->
+            <div class="col-md-6">
+                <div class="card h-100 metric-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">【収益性】ROE（自己資本利益率）</span>
+                            <span class="badge fs-6" th:classappend="${eval.roeColor}" th:text="${eval.roeBadge}"></span>
+                        </div>
+                        <h2 class="my-2 metric-value" th:text="${analysis.roe} + ' %'"></h2>
+                        <p class="text-muted mb-0" th:text="${eval.roeComment}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 安全性：自己資本比率 -->
+            <div class="col-md-6">
+                <div class="card h-100 metric-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">【安全性】自己資本比率</span>
+                            <span class="badge fs-6" th:classappend="${eval.equityColor}" th:text="${eval.equityBadge}"></span>
+                        </div>
+                        <h2 class="my-2 metric-value" th:text="${analysis.equityRatio} + ' %'"></h2>
+                        <p class="text-muted mb-0" th:text="${eval.equityComment}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成長性：売上高成長率 -->
+            <div class="col-md-6">
+                <div class="card h-100 metric-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">【成長性】売上高成長率</span>
+                            <span class="badge fs-6" th:classappend="${eval.salesGrowthColor}" th:text="${eval.salesGrowthBadge}"></span>
+                        </div>
+                        <h2 class="my-2 metric-value" th:text="${analysis.salesGrowthRate} + ' %'"></h2>
+                        <p class="text-muted mb-0" th:text="${eval.salesGrowthComment}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 効率性：総資産回転率 -->
+            <div class="col-md-6">
+                <div class="card h-100 metric-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">【効率性】総資産回転率</span>
+                            <span class="badge fs-6" th:classappend="${eval.turnoverColor}" th:text="${eval.turnoverBadge}"></span>
+                        </div>
+                        <h2 class="my-2 metric-value" th:text="${analysis.assetTurnover} + ' 回'"></h2>
+                        <p class="text-muted mb-0" th:text="${eval.turnoverComment}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
